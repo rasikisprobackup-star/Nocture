@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nocturne Vault – Stories that stick with you long after the lights go out</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;500;600&display=swap"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --text: #d4d4ff;
+      --accent: #9d7bff;
+      --card: #12121a;
+      --glow: rgba(157, 123, 255, 0.15);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(circle at 20% 30%, #1a0033 0%, transparent 50%);
+    }
+    .particle {
+      position: absolute;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.08;
+      box-shadow: 0 0 15px var(--accent);
+      animation: drift 25s infinite linear;
+    }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30vw, -20vh) scale(0.6); }
+      100% { transform: translate(-20vw, 40vh) scale(1.2); }
+    }
+    header {
+      text-align: center;
+      padding: 5rem 1rem 3rem;
+      background: linear-gradient(to bottom, rgba(10,10,15,0.9), transparent);
+    }
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.5rem, 12vw, 7rem);
+      color: var(--accent);
+      text-shadow: 0 0 30px var(--glow), 0 0 60px var(--glow);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.8rem;
+    }
+    .slogan {
+      font-size: clamp(1.1rem, 4vw, 1.5rem);
+      color: #a0a0ff;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #2a1a4a;
+      border-radius: 16px;
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6), inset 0 0 20px var(--glow);
+      transition: all 0.4s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(157,123,255,0.2);
+    }
+    h2 {
+      font-family: 'Cinzel', serif;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      font-size: 1.8rem;
+    }
+    textarea, #preview {
+      width: 100%;
+      min-height: 200px;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      padding: 1.2rem;
+      border: 1px solid #3a2a5a;
+      border-radius: 12px;
+      background: #0f0f15;
+      color: #e0d4ff;
+      resize: vertical;
+      margin: 1rem 0;
+    }
+    #preview {
+      border: 2px dashed var(--accent);
+      min-height: 240px;
+      background: #111118;
+      color: #f0e8ff;
+    }
+    button {
+      background: linear-gradient(135deg, var(--accent), #7a5ad9);
+      color: white;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px var(--glow);
+    }
+    footer {
+      text-align: center;
+      padding: 3rem 1rem 4rem;
+      color: #777799;
+      font-size: 0.95rem;
+      border-top: 1px solid #2a1a4a;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.3s;
+      margin: 0 0.5rem;
+    }
+    footer a:hover {
+      color: #c4aaff;
+    }
+    .social-icon {
+      font-size: 1.4rem;
+      margin-right: 0.4rem;
+      vertical-align: middle;
+    }
+    @media (max-width: 600px) {
+      header { padding: 4rem 1rem 2rem; }
+      .container { padding: 0 1rem; }
+      .slogan { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="particles" id="particles"></div>
+
+  <header>
+    <div class="logo">NOCTURNE VAULT</div>
+    <div class="slogan">Stories that stick with you long after the lights go out.</div>
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>Live HTML / Code Preview</h2>
+      <p>Paste or type HTML, CSS, or simple markup below to see it rendered instantly. Perfect for quick tests in a dark, focused space.</p>
+      <textarea id="code" placeholder="Type or paste here...&#10;&#10;Example:&#10;<h2 style='color:#9d7bff;'>Mystery Unfolds</h2>&#10;<p>In the silence of midnight, secrets awaken.</p>&#10;<img src='https://picsum.photos/400/300?grayscale' alt='moody scene'>"></textarea>
+      <button onclick="updatePreview()">Render Preview</button>
+      <div id="preview">Your creation appears here...</div>
+    </div>
+
+    <div class="card">
+      <h2>About Nocturne Vault</h2>
+      <p>A quiet place for stories that don't let go. Classics, forgotten ones, the kind that keep you up thinking. No noise, no bullshit. Just the words and the dark.</p>
+    </div>
+
+  </div>
+
+  <footer>
+    Made by  
+    <a href="https://www.instagram.com/purple_ruler177/" target="_blank"><span class="social-icon">📸</span>@purple_ruler177</a>  
+    <a href="https://discord.com/users/1320251828511965266" target="_blank"><span class="social-icon">💜</span>Discord</a>
+  </footer>
+
+  <script>
+    // Subtle floating particles
+    const particlesDiv = document.getElementById('particles');
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 4 + 1;
+      p.style.width = p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 100 + '%';
+      p.style.animationDelay = Math.random() * 20 + 's';
+      p.style.animationDuration = (15 + Math.random() * 20) + 's';
+      particlesDiv.appendChild(p);
+    }
+
+    // Live preview
+    function updatePreview() {
+      const code = document.getElementById('code').value;
+      document.getElementById('preview').innerHTML = code;
+    }
+    document.getElementById('code').addEventListener('input', updatePreview);
+  </script>
+
+</body>
+</html>
